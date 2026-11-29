@@ -130,17 +130,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#data-source-and-participants" id="toc-data-source-and-participants" class="nav-link" data-scroll-target="#data-source-and-participants">Data Source and Participants</a></li>
   <li><a href="#measures" id="toc-measures" class="nav-link" data-scroll-target="#measures">Measures</a></li>
-  <li><a href="#data-preperation-and-missing-data" id="toc-data-preperation-and-missing-data" class="nav-link" data-scroll-target="#data-preperation-and-missing-data">Data Preperation and Missing Data</a></li>
+  <li><a href="#data-preparation-and-missing-data" id="toc-data-preparation-and-missing-data" class="nav-link" data-scroll-target="#data-preparation-and-missing-data">Data Preparation and Missing Data</a></li>
   <li><a href="#analytical-strategy-and-rationale" id="toc-analytical-strategy-and-rationale" class="nav-link" data-scroll-target="#analytical-strategy-and-rationale">Analytical Strategy and Rationale</a></li>
   </ul></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
-  <li><a href="#descritpive-statistics" id="toc-descritpive-statistics" class="nav-link" data-scroll-target="#descritpive-statistics">Descritpive Statistics</a></li>
+  <li><a href="#descriptive-statistics" id="toc-descriptive-statistics" class="nav-link" data-scroll-target="#descriptive-statistics">Descriptive Statistics</a></li>
   <li><a href="#model-comparison" id="toc-model-comparison" class="nav-link" data-scroll-target="#model-comparison">Model Comparison</a></li>
   <li><a href="#model-diagnostics" id="toc-model-diagnostics" class="nav-link" data-scroll-target="#model-diagnostics">Model Diagnostics</a></li>
   <li><a href="#parameter-estimates" id="toc-parameter-estimates" class="nav-link" data-scroll-target="#parameter-estimates">Parameter Estimates</a></li>
   </ul></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -180,9 +183,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Words such as “likely”, “unlikely”, and “probable” are common in everyday language, used in settings ranging from casual predictions among friends to weather forecasts and medical advice. These terms are meant to communicate how probable an outcome is, yet because they are so familiar, speakers rarely define what they mean. It is less clear whether people share the same understanding of these terms, or whether different listeners picture different probabilities when they hear the same word, which could lead to miscommunication. This question is also relevant to psychology, where survey research often relies on Likert-type rating scales with verbal labels such as “likely” and “unlikely”. The present analysis therefore asks: Do a person’s background and the order in which they saw the phrase predict the probability they assign to “likely”?</p>
-<p>The data came from an online quiz created by Adam Kucharski, in which participants assigned a probability from 0 to 100 to each of 19 phrases presented in a random order (Kucharski, 2026). The data were later shared through TidyTuesday, a weekly community that uploads data projects on GitHub. To address the research question, this analysis will focus only on the ratings for the term “likely,” along with the order in which participants saw it and their age, English language background, and education. Because order was randomly assigned, it was not expected to influence ratings, whereas background characteristics might plausibly shape how people interpret the term.</p>
-<p>Both presentation order and background characteristics may shape how people interpret “likely.” Order may be especially influential, because people often judge information by comparing it with what surrounds it. For example, a product may seem expensive on its own but cheap once it is placed next to a similar product that costs twice as much. In the same way, the phrases a participant sees before “Likely” may make it seem stronger or weaker by comparison. Background characteristics may also play a role. People with different levels of education may be familiar with different ranges of vocabulary, which could affect how finely they distinguish between probability terms. Similarly, participants whose first language is not English may use these terms less often and may group “Likely” with other positive terms such as “probable”, potentially leading to higher ratings. Finally, age may matter because different generations may use these terms differently.</p>
+<p>Words such as <em>likely</em>, <em>unlikely</em>, and <em>probable</em> are common in everyday language, used in settings ranging from casual predictions among friends to weather forecasts and medical advice. These terms are meant to communicate how probable an outcome is, yet because they are so familiar, speakers rarely define what they mean. It is less clear whether people share the same understanding of these terms, or whether different listeners picture different probabilities when they hear the same word, which could lead to miscommunication. Questioning this is also relevant to psychology, where survey research often relies on Likert-type rating scales with verbal labels such as <em>likely</em> and <em>unlikely</em>. The analysis therefore asks: Do a person’s background and the order in which they saw the phrase predict the probability they assign to <em>likely</em>?</p>
+<p>Both presentation order and background characteristics may shape how people interpret <em>likely</em>. Order may be especially influential, because people often judge information by comparing it with what surrounds it. For example, a product may seem expensive on its own but cheap once it is placed next to a similar product that costs twice as much. In the same way, the phrases a participant sees before <em>likely</em> may make it seem stronger or weaker by comparison. Background characteristics may also play a role. People with different levels of education may be familiar with different ranges of vocabulary, which could affect their ability to distinguish between probability terms. Similarly, participants whose first language is not English may use these terms less often and may group <em>likely</em> with other positive terms such as <em>probable</em>, potentially leading to less variability between terms. Finally, age may matter because different generations may use these terms differently.</p>
+<p>The data came from an online quiz created by Adam Kucharski, in which participants assigned a probability from 0 to 100 to each of 19 phrases presented in a random order (Kucharski, n.d). The data were later shared through TidyTuesday, a weekly community that uploads data projects on GitHub. To address the research question, this analysis will focus only on the ratings for the term <em>likely,</em> along with the order in which participants saw it and their age, English language background, and education. Because order was randomly assigned, any effect of order can be attributed to presentation rather than the differences between participants.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -197,8 +200,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DHARMa)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(performance)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>judgements <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/absolute_judgements.csv"</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>respondents <span class="ot">&lt;-</span> <span class="fu">read_csv</span> (<span class="st">"data/respondent_metadata.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#to decrease scientific notations</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">scipen =</span> <span class="dv">999</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>judgements <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/absolute_judgements.csv"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>respondents <span class="ot">&lt;-</span> <span class="fu">read_csv</span> (<span class="st">"data/respondent_metadata.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -206,22 +212,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
 <section id="data-source-and-participants" class="level3">
 <h3 class="anchored" data-anchor-id="data-source-and-participants">Data Source and Participants</h3>
-<p>The data came from an online quiz created by Adam Kucharski as an independent project, and the dataset was accessed through TidyTuesday (2026-03-10 release, curated by Nicole Rennie). In the quiz, participants were shown common probability phrases, such as “likely”, “unlikely”, and “almost certain”, and asked to give the probability (from 0 to 100%) that each phrase represents. More than 5,000 individuals took part (n = 5,174), with each person rating all 19 probability phrases, shown in a random order. Participants also answered optional questions about their background, including their age, English language background, and education level. The data was collected anonymously, with each individual represented only by an ID number, so each row in the analysis represents one person.</p>
+<p>The data came from an online quiz with the dataset being accessed through TidyTuesday. In the quiz, participants were shown common probability phrases, such as <em>likely</em>, <em>unlikely</em>, and <em>almost certain</em>, and asked to give the probability (from 0 to 100%) that each phrase represents. More than 5,000 individuals took part (n = 5,174), with each person rating all 19 probability phrases, shown in a random order. Participants also answered optional questions about their background, including their age, English language background, and education level. The data was collected anonymously, with each individual represented only by an ID number.</p>
 </section>
 <section id="measures" class="level3">
 <h3 class="anchored" data-anchor-id="measures">Measures</h3>
-<p>The outcome was the probability (from 0 to 100) each person assigned to the phrase “Likely”; out of the 19 phrases, this was only the only outcome examined. Four predictor variables were used: presentation order, education, English language background, and age. Throughout the questionnaire, each participant was presented with the phrase “Likely” at random positions between 1 and 19. Due to this, we were able to test whether the phrase preceding “Likely” influenced its rating. Education, English language, and Age were grouped into a background predictor. Education was the person’s highest education level, with five categories (less than highschool, highschool, some college, bachelor’s degree, and postgraduate degree). English language background described whether English was the persons first language, with three categories (first language; not first language but fluent, not first language and not fluent_. Age was measured using eight age bands, ranging from under 18 to 75 and older.</p>
+<p>The outcome was the probability (from 0 to 100) each person assigned to the phrase <em>likely</em>; out of the 19 phrases, this was the only phrase examined. Four predictor variables were used: presentation order, education, English language background, and age. Throughout the questionnaire, each participant was presented with the phrase <em>likely</em> at random positions between 1 and 19. Due to this, it was possible to test whether the position of <em>likely</em> influenced its rating. Education, English language, and age are referred to as background characteristics. Education was the person’s highest education level, with five categories (less than high school, high school, some college, bachelor’s degree, and postgraduate degree). English language background described whether English was the person’s first language, with three categories (first language, not first language but fluent, not first language and not fluent). Age was measured using eight age bands, ranging from under 18 to 75 and older.</p>
 </section>
-<section id="data-preperation-and-missing-data" class="level3">
-<h3 class="anchored" data-anchor-id="data-preperation-and-missing-data">Data Preperation and Missing Data</h3>
-<p>Several data preparation decisions were made before analysis. In the original data, each participant had a separate row for each of the 19 phrases, resulting in 19 rows per person.Since regressions assume that each row represents and independent observation, continuing with data analysis understanding this assumption would lead to incorrect results.Therefore, only the ratings for “Likely” were retained, resulting in one row per participant. To join the different predictors, participants’ background information, which was stored in a separate file, was then joined to their ratings using their ID number.</p>
-<p>Another set of data preperation consisted of combing participant categories. Some background categories contained very few participants, which can produce unstable estimates. To avoid this, small groups were combined. For education, “less than high school”, “high school”, and “some college” were combined into “no degree”. For English language background, the two non-native groups were combined into “not first language”. For age, “under 18” and “18-24” were combined into “under 25”, and “65-74” and “75+” were combined nto “65+”. The reference groups for all models were no degree, English as a first language, and under 25.</p>
-<p>Participants who completed the phrase ratings but skipped at least one background question were treated as missing data. In total, 694 participants (13.4%) were missing at least one background variable and were excluded, so that all models were fit to the same participants and could be compared fairly. The final sample included 4,480 participants. Extreme ratings (very high or very low) were retained because they represents genuine reponses rather than errors.</p>
+<section id="data-preparation-and-missing-data" class="level3">
+<h3 class="anchored" data-anchor-id="data-preparation-and-missing-data">Data Preparation and Missing Data</h3>
+<p>Several data preparation decisions were made before analysis. The original data contained one row for each of the 19 phrases a participant rated. Because regression assumes independent observations, only ratings for <em>likely</em> were kept, giving one row per participant. Background information from a separate file was then matched to each participant’s rating by ID number.</p>
+<p>Another set of data preparation consisted of combining participant categories. Some background categories contained very few participants, which can produce unstable estimates. To avoid this, small groups were combined. For education, “less than high school”, “high school”, and “some college” were combined into “no degree”. For English language background, the two non-native groups were combined into “not first language”. For age, “under 18” and “18-24” were combined into “under 25”, and “65-74” and “75+” were combined into “65+”. The reference groups for all models were no degree, English as a first language, and under 25.</p>
+<p>Participants who completed the phrase ratings but skipped at least one background question were treated as missing data. In total, 694 participants (13.4%) were missing at least one background variable and were excluded, so that all models were fit to the same participants and could be compared fairly. The final sample included 4,480 participants. Extreme ratings (very high or very low) were retained because they represent genuine responses rather than errors.</p>
 </section>
 <section id="analytical-strategy-and-rationale" class="level3">
 <h3 class="anchored" data-anchor-id="analytical-strategy-and-rationale">Analytical Strategy and Rationale</h3>
 <table class="caption-top table">
-<caption>Table 3. Candidate models</caption>
+<caption>Table 1. Candidate models</caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -243,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td style="text-align: left;">M1: + Order</td>
 <td style="text-align: left;">Presentation Order</td>
-<td style="text-align: left;">Used to evaluate whether the presentation of “Likely” plays a role in it’s rating</td>
+<td style="text-align: left;">Used to evaluate whether the presentation of <em>likely</em> plays a role in its rating</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">M2: + Background</td>
@@ -252,8 +258,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>All analyses were conducted in R using the glmmTMB package. Linear regression models (Gaussian family with identity link) were used because the outcome was a continuous rating on a scale of 0 to 100, rather than binary or count response. However, it is important to note that the data contained both numeric and categorical data, since the outcome is based on a 0 to 100 scale, as well as presentation order (1 to 19). Alternatively, all background data is categorical. Due to this, there will be two different descritpive tables (see Table 1 and Table 2) to demonstrate the different variables.</p>
-<p>Three nested models were fit, each building on the previous one. The null model (M0) contained no predictors and estimated only the average rating. Model 1 (M1) added presentation order, and Model 2 (M2) added education, English language background, and age. This specific sequence was chosen to test whether presentation order predicted ratings, and then whether background factors improved prediction beyond order. Presentation order was fit into the first model since it is randomly assigned among participants. The remaining background variables were added as a secondary analysis since those provide contexts to participants decision Model assumptions were assessed using simulated residuals from DHARMa package and multicollinearity was assessed using variance inflation factors (VIFs). Models were compared using likelihood-ration tests, along with the Akaike Information Criterion (AIC) and Bayesian information criterions (BIC), where lower values indicate better fit. Parameters estimated from M2 are reported with 95% confidence intervals, and statistical significance was emulated at ɑ= .05</p>
+<p>All analyses were conducted in R using the glmmTMB package. Linear regression models (Gaussian family with identity link) were used because the outcome was a continuous rating on a scale of 0 to 100, rather than binary or count response. However, it is important to note that the data contained both numeric and categorical data, since the outcome is based on a 0 to 100 scale, as well as presentation order (1 to 19). In contrast, all background variables were categorical, so there are two different descriptive tables (see Table 2 and Table 3) to demonstrate the different variables.</p>
+<p>Three nested models were fit, each building on the previous one. The null model (M0) contained no predictors and estimated only the average rating. Model 1 (M1) added presentation order, and Model 2 (M2) added education, English language background, and age. This specific sequence was chosen to test whether presentation order predicted ratings, and then whether background factors improved prediction beyond order. Presentation order was fit into the first model since it is randomly assigned among participants. The remaining background variables were added as a secondary analysis since those may shape how participants interpret the term. Model assumptions were assessed using simulated residuals from DHARMa package and multicollinearity was assessed using variance inflation factors (VIFs). Models were compared using likelihood-ratio tests, along with the Akaike Information Criterion (AIC) and Bayesian information criterion (BIC), where lower values indicate better fit. Parameter estimates from M2 are reported with 95% confidence intervals, and statistical significance was evaluated at ɑ= .05.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -271,7 +277,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>likely_clean <span class="ot">&lt;-</span> likely_id <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">#combing small sample of education groups </span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">#combining small sample of education groups </span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">education =</span> <span class="fu">case_when</span>(</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      education_level <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Less than high school"</span>, <span class="st">"High school"</span>, <span class="st">"Some college"</span>) <span class="sc">~</span> <span class="st">"No degree"</span>,</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      education_level <span class="sc">==</span> <span class="st">"Bachelor"</span> <span class="sc">~</span> <span class="st">"Bachelor"</span>,</span>
@@ -316,28 +322,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<section id="descritpive-statistics" class="level3">
-<h3 class="anchored" data-anchor-id="descritpive-statistics">Descritpive Statistics</h3>
-<p>After excluding participants who did not respond to all background questions, the final sample included 4480 participants (see Table 2). On average, participants rated the probability of an event occurring when “Likely” was used as the descriptor as 72.71% (SD = 10.09; see Table 1). When compared to a scale of 0 to 100, the SD deviation is relatively small. This indicated that the interpretation of “Likely” was fairly consistent between participants. As shown in Figure 1, most ratings fell between 60% and 85%, with a peak between 70% and 80%, and the distribution was slightly negatively skewed, with a small number of participants giving a very low rating. The sample was highly educated, with most participants holding a postgraduate degree (See Table 2), and most reported English to be their first language.</p>
+<section id="descriptive-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="descriptive-statistics">Descriptive Statistics</h3>
+<p>After excluding participants who did not respond to all background questions, the final sample included 4480 participants (see Table 3). On average, participants rated the probability of an event occurring when <em>likely</em> was used as the descriptor as 72.71% (SD = 10.09; see Table 2). When compared to a scale of 0 to 100, the SD is relatively small. This indicated that the interpretation of <em>likely</em> was fairly consistent between participants. As shown in Figure 1, most ratings fell between 60% and 85%, with a peak between 70% and 80%, and the distribution was slightly negatively skewed, with a small number of participants giving a very low rating. The sample was highly educated, with most participants holding a postgraduate degree (see Table 3), and most reported English to be their first language.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="iduvvmsqmi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#iduvvmsqmi table {
+<div id="svmidzbywy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#svmidzbywy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#iduvvmsqmi thead, #iduvvmsqmi tbody, #iduvvmsqmi tfoot, #iduvvmsqmi tr, #iduvvmsqmi td, #iduvvmsqmi th {
+#svmidzbywy thead, #svmidzbywy tbody, #svmidzbywy tfoot, #svmidzbywy tr, #svmidzbywy td, #svmidzbywy th {
   border-style: none;
 }
 
-#iduvvmsqmi p {
+#svmidzbywy p {
   margin: 0;
   padding: 0;
 }
 
-#iduvvmsqmi .gt_table {
+#svmidzbywy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -363,12 +369,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_caption {
+#svmidzbywy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#iduvvmsqmi .gt_title {
+#svmidzbywy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -380,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#iduvvmsqmi .gt_subtitle {
+#svmidzbywy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -392,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#iduvvmsqmi .gt_heading {
+#svmidzbywy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -404,13 +410,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_bottom_border {
+#svmidzbywy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_col_headings {
+#svmidzbywy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -425,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_col_heading {
+#svmidzbywy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -445,7 +451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#iduvvmsqmi .gt_column_spanner_outer {
+#svmidzbywy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -457,15 +463,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#iduvvmsqmi .gt_column_spanner_outer:first-child {
+#svmidzbywy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#iduvvmsqmi .gt_column_spanner_outer:last-child {
+#svmidzbywy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#iduvvmsqmi .gt_column_spanner {
+#svmidzbywy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -477,11 +483,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#iduvvmsqmi .gt_spanner_row {
+#svmidzbywy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#iduvvmsqmi .gt_group_heading {
+#svmidzbywy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -507,7 +513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#iduvvmsqmi .gt_empty_group_heading {
+#svmidzbywy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -522,15 +528,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#iduvvmsqmi .gt_from_md > :first-child {
+#svmidzbywy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#iduvvmsqmi .gt_from_md > :last-child {
+#svmidzbywy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#iduvvmsqmi .gt_row {
+#svmidzbywy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -549,7 +555,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#iduvvmsqmi .gt_stub {
+#svmidzbywy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -562,7 +568,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iduvvmsqmi .gt_stub_row_group {
+#svmidzbywy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -576,15 +582,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#iduvvmsqmi .gt_row_group_first td {
+#svmidzbywy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#iduvvmsqmi .gt_row_group_first th {
+#svmidzbywy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#iduvvmsqmi .gt_summary_row {
+#svmidzbywy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -594,16 +600,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iduvvmsqmi .gt_first_summary_row {
+#svmidzbywy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_first_summary_row.thick {
+#svmidzbywy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#iduvvmsqmi .gt_last_summary_row {
+#svmidzbywy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -613,7 +619,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_grand_summary_row {
+#svmidzbywy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -623,7 +629,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iduvvmsqmi .gt_first_grand_summary_row {
+#svmidzbywy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -633,7 +639,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_last_grand_summary_row_top {
+#svmidzbywy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -643,11 +649,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_striped {
+#svmidzbywy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#iduvvmsqmi .gt_table_body {
+#svmidzbywy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -656,7 +662,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_footnotes {
+#svmidzbywy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -670,7 +676,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_footnote {
+#svmidzbywy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -679,7 +685,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iduvvmsqmi .gt_sourcenotes {
+#svmidzbywy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -693,7 +699,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iduvvmsqmi .gt_sourcenote {
+#svmidzbywy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -701,72 +707,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iduvvmsqmi .gt_left {
+#svmidzbywy .gt_left {
   text-align: left;
 }
 
-#iduvvmsqmi .gt_center {
+#svmidzbywy .gt_center {
   text-align: center;
 }
 
-#iduvvmsqmi .gt_right {
+#svmidzbywy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#iduvvmsqmi .gt_font_normal {
+#svmidzbywy .gt_font_normal {
   font-weight: normal;
 }
 
-#iduvvmsqmi .gt_font_bold {
+#svmidzbywy .gt_font_bold {
   font-weight: bold;
 }
 
-#iduvvmsqmi .gt_font_italic {
+#svmidzbywy .gt_font_italic {
   font-style: italic;
 }
 
-#iduvvmsqmi .gt_super {
+#svmidzbywy .gt_super {
   font-size: 65%;
 }
 
-#iduvvmsqmi .gt_footnote_marks {
+#svmidzbywy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#iduvvmsqmi .gt_asterisk {
+#svmidzbywy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#iduvvmsqmi .gt_indent_1 {
+#svmidzbywy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#iduvvmsqmi .gt_indent_2 {
+#svmidzbywy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#iduvvmsqmi .gt_indent_3 {
+#svmidzbywy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#iduvvmsqmi .gt_indent_4 {
+#svmidzbywy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#iduvvmsqmi .gt_indent_5 {
+#svmidzbywy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#iduvvmsqmi .katex-display {
+#svmidzbywy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#iduvvmsqmi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#svmidzbywy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -774,7 +780,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="6" class="gt_heading gt_title gt_font_normal gt_bottom_border">Table 1. Descriptive Statistics for Numeric Variables</td>
+<td colspan="6" class="gt_heading gt_title gt_font_normal gt_bottom_border">Table 2. Descriptive Statistics for Numeric Variables</td>
 </tr>
 <tr class="gt_col_headings even">
 <th id="Variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Variable</th>
@@ -787,7 +793,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="Variable">Probability assigned to `Likely'</td>
+<td class="gt_row gt_left" headers="Variable">Probability assigned to 'Likely'</td>
 <td class="gt_row gt_right" headers="N">4480</td>
 <td class="gt_row gt_right" headers="Mean">72.71</td>
 <td class="gt_row gt_right" headers="SD">10.09</td>
@@ -810,23 +816,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="mulpbhhevj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mulpbhhevj table {
+<div id="hlobqmyacv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hlobqmyacv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mulpbhhevj thead, #mulpbhhevj tbody, #mulpbhhevj tfoot, #mulpbhhevj tr, #mulpbhhevj td, #mulpbhhevj th {
+#hlobqmyacv thead, #hlobqmyacv tbody, #hlobqmyacv tfoot, #hlobqmyacv tr, #hlobqmyacv td, #hlobqmyacv th {
   border-style: none;
 }
 
-#mulpbhhevj p {
+#hlobqmyacv p {
   margin: 0;
   padding: 0;
 }
 
-#mulpbhhevj .gt_table {
+#hlobqmyacv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -852,12 +858,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_caption {
+#hlobqmyacv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mulpbhhevj .gt_title {
+#hlobqmyacv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -869,7 +875,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#mulpbhhevj .gt_subtitle {
+#hlobqmyacv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -881,7 +887,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#mulpbhhevj .gt_heading {
+#hlobqmyacv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -893,13 +899,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_bottom_border {
+#hlobqmyacv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_col_headings {
+#hlobqmyacv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -914,7 +920,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_col_heading {
+#hlobqmyacv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -934,7 +940,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#mulpbhhevj .gt_column_spanner_outer {
+#hlobqmyacv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -946,15 +952,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#mulpbhhevj .gt_column_spanner_outer:first-child {
+#hlobqmyacv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mulpbhhevj .gt_column_spanner_outer:last-child {
+#hlobqmyacv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mulpbhhevj .gt_column_spanner {
+#hlobqmyacv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -966,11 +972,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#mulpbhhevj .gt_spanner_row {
+#hlobqmyacv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mulpbhhevj .gt_group_heading {
+#hlobqmyacv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -996,7 +1002,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#mulpbhhevj .gt_empty_group_heading {
+#hlobqmyacv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1011,15 +1017,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#mulpbhhevj .gt_from_md > :first-child {
+#hlobqmyacv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mulpbhhevj .gt_from_md > :last-child {
+#hlobqmyacv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mulpbhhevj .gt_row {
+#hlobqmyacv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1038,7 +1044,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#mulpbhhevj .gt_stub {
+#hlobqmyacv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1051,7 +1057,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#mulpbhhevj .gt_stub_row_group {
+#hlobqmyacv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1065,15 +1071,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#mulpbhhevj .gt_row_group_first td {
+#hlobqmyacv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mulpbhhevj .gt_row_group_first th {
+#hlobqmyacv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mulpbhhevj .gt_summary_row {
+#hlobqmyacv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1083,16 +1089,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#mulpbhhevj .gt_first_summary_row {
+#hlobqmyacv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_first_summary_row.thick {
+#hlobqmyacv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mulpbhhevj .gt_last_summary_row {
+#hlobqmyacv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1102,7 +1108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_grand_summary_row {
+#hlobqmyacv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1112,7 +1118,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#mulpbhhevj .gt_first_grand_summary_row {
+#hlobqmyacv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1122,7 +1128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_last_grand_summary_row_top {
+#hlobqmyacv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1132,11 +1138,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_striped {
+#hlobqmyacv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mulpbhhevj .gt_table_body {
+#hlobqmyacv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1145,7 +1151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_footnotes {
+#hlobqmyacv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1159,7 +1165,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_footnote {
+#hlobqmyacv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1168,7 +1174,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#mulpbhhevj .gt_sourcenotes {
+#hlobqmyacv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1182,7 +1188,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#mulpbhhevj .gt_sourcenote {
+#hlobqmyacv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1190,72 +1196,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#mulpbhhevj .gt_left {
+#hlobqmyacv .gt_left {
   text-align: left;
 }
 
-#mulpbhhevj .gt_center {
+#hlobqmyacv .gt_center {
   text-align: center;
 }
 
-#mulpbhhevj .gt_right {
+#hlobqmyacv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mulpbhhevj .gt_font_normal {
+#hlobqmyacv .gt_font_normal {
   font-weight: normal;
 }
 
-#mulpbhhevj .gt_font_bold {
+#hlobqmyacv .gt_font_bold {
   font-weight: bold;
 }
 
-#mulpbhhevj .gt_font_italic {
+#hlobqmyacv .gt_font_italic {
   font-style: italic;
 }
 
-#mulpbhhevj .gt_super {
+#hlobqmyacv .gt_super {
   font-size: 65%;
 }
 
-#mulpbhhevj .gt_footnote_marks {
+#hlobqmyacv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mulpbhhevj .gt_asterisk {
+#hlobqmyacv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mulpbhhevj .gt_indent_1 {
+#hlobqmyacv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mulpbhhevj .gt_indent_2 {
+#hlobqmyacv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mulpbhhevj .gt_indent_3 {
+#hlobqmyacv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mulpbhhevj .gt_indent_4 {
+#hlobqmyacv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mulpbhhevj .gt_indent_5 {
+#hlobqmyacv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mulpbhhevj .katex-display {
+#hlobqmyacv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mulpbhhevj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hlobqmyacv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1263,7 +1269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border">Table 2. Sample Characteristics</td>
+<td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border">Table 3. Sample Characteristics</td>
 </tr>
 <tr class="gt_col_headings even">
 <th id="Variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Variable</th>
@@ -1353,7 +1359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="index_files/figure-html/fig-likely-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-likely-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to ‘Likely’.
+Figure&nbsp;1: Distribution of the probability participants assigned to ‘Likely’.
 </figcaption>
 </figure>
 </div>
@@ -1390,23 +1396,23 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
 <h3 class="anchored" data-anchor-id="model-comparison">Model Comparison</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div id="eivoohbyof" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#eivoohbyof table {
+<div id="ltdxbqkhiv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ltdxbqkhiv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#eivoohbyof thead, #eivoohbyof tbody, #eivoohbyof tfoot, #eivoohbyof tr, #eivoohbyof td, #eivoohbyof th {
+#ltdxbqkhiv thead, #ltdxbqkhiv tbody, #ltdxbqkhiv tfoot, #ltdxbqkhiv tr, #ltdxbqkhiv td, #ltdxbqkhiv th {
   border-style: none;
 }
 
-#eivoohbyof p {
+#ltdxbqkhiv p {
   margin: 0;
   padding: 0;
 }
 
-#eivoohbyof .gt_table {
+#ltdxbqkhiv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1432,12 +1438,12 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-left-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_caption {
+#ltdxbqkhiv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#eivoohbyof .gt_title {
+#ltdxbqkhiv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1449,7 +1455,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-bottom-width: 0;
 }
 
-#eivoohbyof .gt_subtitle {
+#ltdxbqkhiv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1461,7 +1467,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-top-width: 0;
 }
 
-#eivoohbyof .gt_heading {
+#ltdxbqkhiv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1473,13 +1479,13 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-right-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_bottom_border {
+#ltdxbqkhiv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_col_headings {
+#ltdxbqkhiv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1494,7 +1500,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-right-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_col_heading {
+#ltdxbqkhiv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1514,7 +1520,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   overflow-x: hidden;
 }
 
-#eivoohbyof .gt_column_spanner_outer {
+#ltdxbqkhiv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1526,15 +1532,15 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   padding-right: 4px;
 }
 
-#eivoohbyof .gt_column_spanner_outer:first-child {
+#ltdxbqkhiv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#eivoohbyof .gt_column_spanner_outer:last-child {
+#ltdxbqkhiv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#eivoohbyof .gt_column_spanner {
+#ltdxbqkhiv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1546,11 +1552,11 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   width: 100%;
 }
 
-#eivoohbyof .gt_spanner_row {
+#ltdxbqkhiv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#eivoohbyof .gt_group_heading {
+#ltdxbqkhiv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1576,7 +1582,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   text-align: left;
 }
 
-#eivoohbyof .gt_empty_group_heading {
+#ltdxbqkhiv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1591,15 +1597,15 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   vertical-align: middle;
 }
 
-#eivoohbyof .gt_from_md > :first-child {
+#ltdxbqkhiv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#eivoohbyof .gt_from_md > :last-child {
+#ltdxbqkhiv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#eivoohbyof .gt_row {
+#ltdxbqkhiv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1618,7 +1624,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   overflow-x: hidden;
 }
 
-#eivoohbyof .gt_stub {
+#ltdxbqkhiv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1631,7 +1637,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   padding-right: 5px;
 }
 
-#eivoohbyof .gt_stub_row_group {
+#ltdxbqkhiv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1645,15 +1651,15 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   vertical-align: top;
 }
 
-#eivoohbyof .gt_row_group_first td {
+#ltdxbqkhiv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#eivoohbyof .gt_row_group_first th {
+#ltdxbqkhiv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#eivoohbyof .gt_summary_row {
+#ltdxbqkhiv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1663,16 +1669,16 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   padding-right: 5px;
 }
 
-#eivoohbyof .gt_first_summary_row {
+#ltdxbqkhiv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_first_summary_row.thick {
+#ltdxbqkhiv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#eivoohbyof .gt_last_summary_row {
+#ltdxbqkhiv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1682,7 +1688,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-bottom-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_grand_summary_row {
+#ltdxbqkhiv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1692,7 +1698,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   padding-right: 5px;
 }
 
-#eivoohbyof .gt_first_grand_summary_row {
+#ltdxbqkhiv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1702,7 +1708,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-top-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_last_grand_summary_row_top {
+#ltdxbqkhiv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1712,11 +1718,11 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-bottom-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_striped {
+#ltdxbqkhiv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#eivoohbyof .gt_table_body {
+#ltdxbqkhiv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1725,7 +1731,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-bottom-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_footnotes {
+#ltdxbqkhiv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1739,7 +1745,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-right-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_footnote {
+#ltdxbqkhiv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1748,7 +1754,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   padding-right: 5px;
 }
 
-#eivoohbyof .gt_sourcenotes {
+#ltdxbqkhiv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1762,7 +1768,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   border-right-color: #D3D3D3;
 }
 
-#eivoohbyof .gt_sourcenote {
+#ltdxbqkhiv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1770,72 +1776,72 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
   padding-right: 5px;
 }
 
-#eivoohbyof .gt_left {
+#ltdxbqkhiv .gt_left {
   text-align: left;
 }
 
-#eivoohbyof .gt_center {
+#ltdxbqkhiv .gt_center {
   text-align: center;
 }
 
-#eivoohbyof .gt_right {
+#ltdxbqkhiv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#eivoohbyof .gt_font_normal {
+#ltdxbqkhiv .gt_font_normal {
   font-weight: normal;
 }
 
-#eivoohbyof .gt_font_bold {
+#ltdxbqkhiv .gt_font_bold {
   font-weight: bold;
 }
 
-#eivoohbyof .gt_font_italic {
+#ltdxbqkhiv .gt_font_italic {
   font-style: italic;
 }
 
-#eivoohbyof .gt_super {
+#ltdxbqkhiv .gt_super {
   font-size: 65%;
 }
 
-#eivoohbyof .gt_footnote_marks {
+#ltdxbqkhiv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#eivoohbyof .gt_asterisk {
+#ltdxbqkhiv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#eivoohbyof .gt_indent_1 {
+#ltdxbqkhiv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#eivoohbyof .gt_indent_2 {
+#ltdxbqkhiv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#eivoohbyof .gt_indent_3 {
+#ltdxbqkhiv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#eivoohbyof .gt_indent_4 {
+#ltdxbqkhiv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#eivoohbyof .gt_indent_5 {
+#ltdxbqkhiv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#eivoohbyof .katex-display {
+#ltdxbqkhiv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#eivoohbyof div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ltdxbqkhiv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1882,7 +1888,7 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
 </div>
 </div>
 </div>
-<p>Nested models were compared using a likelihood-ratio test. The null model (M0), which contained only the average probability rating, served as a reference model. Placement of the term “Likely” was added to the model (M1); however, the likelihood-ratio test, χ²(1) = 0.71, <em>p</em> = 0.401, showed that it did not significantly improve the model fit. Adding the background variables (M2) also did not significantly improve fit beyond order alone, χ²(8) = 13.3, <em>p</em> = 0.102. Consistent with these results, both the AIC and BIC were lowest for the null model(AIC = 3.34243^{4}) and highest for M2 (AIC = 3.34283^{4}; see Table 4). This indicates that the improvement in fit from adding the background variables did not offset the penalty of complexity. Thus, the null model was preferred.</p>
+<p>Nested models were compared using a likelihood-ratio test. The null model (M0), which contained only the average probability rating, served as a reference model. Placement of the term Likely was added to the model (M1); however, the likelihood-ratio test, χ²(1) = 0.71, <em>p</em> = 0.401, showed that it did not significantly improve the model fit. Adding the background variables (M2) also did not significantly improve fit beyond order alone, χ²(8) = 13.3, <em>p</em> = 0.102. Consistent with these results, both the AIC and BIC were lowest for the null model (AIC = 33424.3) and highest for M2 (AIC = 33428.3; see Table 4). This indicates that the improvement in fit from adding the background variables was not worth the additional complexity. Thus, the null model was preferred.</p>
 </section>
 <section id="model-diagnostics" class="level3">
 <h3 class="anchored" data-anchor-id="model-diagnostics">Model Diagnostics</h3>
@@ -1894,13 +1900,13 @@ Figure&nbsp;1: Figure 1. Distrubtion of the probability particapnts assigned to 
 <img src="index_files/figure-html/fig-diagnostics-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Figure 3. DHARMa simulated residual diagnostics for Model 2
+Figure&nbsp;2: DHARMa simulated residual diagnostics for Model 2
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Model assumptions were assessed for M2 using simulated residuals from the DHARMa package (Figure 3), which compared the observed data with 500 datasets simulated from the fitted model. The dispersion test indicated that the spread of the observed data matched what the model expected (p = 0.98). However, the uniformity (KS) test indicated that the observed residuals did not fully match the simulated distribution (<em>p</em> &lt; .001), likely because most participants answered in multiples of 5 or 10 (see Figure 1). Comparing the outlier real answer to the simulated DHARMa responses, the outlier test was also significant (<em>p</em> &lt; .001), indicating more outliers than would be expected by chance; these responses were kept because they represent genuine answers rather than errors. The residual-versus-predicted plot showed approximately flat quantile lines, meaning the model did not over- or under- predict ratings across the predicted values. Because the large sample size makes the tests sensitive to even small differences in responses, these deviations were considered minor. Finally, all variance inflation factors were close to 1 (maximum VIF = 1.11) indicating that the predictors were not strongly related ot one another.</p>
+<p>Model assumptions were assessed for M2 using simulated residuals from the DHARMa package (Figure 2), which compared the observed data with 500 datasets simulated from the fitted model. The dispersion test indicated that the spread of the observed data matched what the model expected (p = 0.98). However, the uniformity (KS) test indicated that the observed residuals did not fully match the simulated distribution (<em>p</em> &lt; .001), <em>likely</em> because most participants answered in multiples of 5 or 10 (see Figure 1). The outlier test was also significant (<em>p</em> &lt; .001), indicating more outliers than would be expected by chance; these responses were kept because they represent genuine answers rather than errors. The residual-versus-predicted plot showed approximately flat quantile lines, meaning the model did not over- or under- predict ratings across the predicted values. Because the large sample size makes the tests sensitive to even small differences in responses, these deviations were considered minor. Finally, all variance inflation factors were close to 1 (maximum VIF = 1.11), indicating that the predictors were not strongly related to one another.</p>
 </section>
 <section id="parameter-estimates" class="level3">
 <h3 class="anchored" data-anchor-id="parameter-estimates">Parameter Estimates</h3>
@@ -2470,25 +2476,31 @@ Figure&nbsp;2: Figure 3. DHARMa simulated residual diagnostics for Model 2
 <img src="index_files/figure-html/fig-education-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Figure 2. Predicted probability assinged to ‘Likely’ by education level, with 95% confidence intervals (from Model 2)
+Figure&nbsp;3: Predicted probability assigned to ‘Likely’ by education level, with 95% confidence intervals (from Model 2)
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Parameter estimated from M2 are presented in Table 4. Presentation order was not associated with ratings of “Likely” (<em>b</em> = 0.02, 95% CI [-0.03, 0.08], <em>p</em> = 0.376); because the confidence interval included zero, there was no evidence that the position of the word played a role in the rating. Compared with participants without degree, participants with a bachelors degree (<em>b</em> = -1.53, 95% CI [-2.7, -0.35], <em>p</em> = 0.011) and a postgraduate degree (<em>b</em> = -1.61, 95% CI [-2.74, -0.47], <em>p</em> = 0.005) assigned slightly lower porbailities to “Likely”. Non-native Enlgish speakers did not differ significantly from native speaker (<em>b</em> = -0.57, 95% CI [-1.41, 0.27], <em>p</em> = 0.184). All older age groups gave slightly higher ratings that participants under 25, but only the 45-54 group differed significantly (<em>b</em> = 1.85, 95% CI [0.07, 3.63], <em>p</em> = 0.041). As shown in Figure 2, predicted ratings were 72.6% for participants without a degree, 71.1% for those with a bachelor’s degree, and 71% for those with a postgraduate degree. However, these differences were small, only manifesting as a 2 point difference in a 100-point scale. As previously shown the background variables grouped di not significantly improve model fit; therefore, these individual effects are not to be taken as consequential.</p>
+<p>Parameter estimates from M2 are presented in Table 5. Presentation order was not associated with ratings of <em>likely</em> (<em>b</em> = 0.02, 95% CI [-0.03, 0.08], <em>p</em> = 0.376); because the confidence interval included zero, there was no evidence that the position of the word played a role in the rating. Compared with participants without a degree, participants with a bachelor’s degree (<em>b</em> = -1.53, 95% CI [-2.7, -0.35], <em>p</em> = 0.011) and a postgraduate degree (<em>b</em> = -1.61, 95% CI [-2.74, -0.47], <em>p</em> = 0.005) assigned slightly lower probabilities to <em>likely</em>. Non-native English speakers did not differ significantly from native speakers (<em>b</em> = -0.57, 95% CI [-1.41, 0.27], <em>p</em> = 0.184). All older age groups gave slightly higher ratings than participants under 25, but only the 45-54 group differed significantly (<em>b</em> = 1.85, 95% CI [0.07, 3.63], <em>p</em> = 0.041). As shown in Figure 3, predicted ratings were 72.6% for participants without a degree, 71.1% for those with a bachelor’s degree, and 71% for those with a postgraduate degree. However, these differences were small, only manifesting as a 2 point difference in a 100-point scale. Because the background variables as a group did not significantly improve model fit, these individual effects should be interpreted cautiously.</p>
 </section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>This study examined whether the order in which participants encountered the term, along with their background (age, English background, and education), predicted the probability on a scale of 0 to 100 that they assigned to the term “Likely” among 18 other terms. Overall, participants showed a shared understanding of the term, assigning it an average probability of 72.7%, with a standard deviation (SD) of 10 percentage points. Interestingly, neither variable influenced the rating. The position of the term in the quiz did not help in predicting ratings, which suggests that neither the term surrounding “likely” nor its own position affected how it was interpreted. Background characteristics also added little. Although participants who did have higher education (bachelor’s and postgraduate studies) rated the term “likely” about 1.5 points lower than alternative education levels, the inclusion of these background variables did not meaningfully improve the model fit. Thus, the intercept-only model offered the best suitability, since it was able to balance both fit and simplicity. However, it is important to note that the sample was fairly homogeneous, with most participants holding a university degree and speaking English as a first language, which may partially explain the consistency. Combining all of these components suggests that the interpretation of “likely” was fairly consistent regardless of where the term was, and who was answering it.</p>
-<p>These findings matter both for everyday communication and for research. In daily life, “likely” is used in casual settings, such as predictions, and in professional ones, such as weather forecasts. The present results suggest that listeners tend to picture a probability roughly between 70% and 75% when they hear the term. The findings are also relevant to psychological research, where many Likert-type rating scales use verbal labels such as “likely” and “unlikely”. Although this analysis examines only one term, it provides a baseline for how commonly used labels are understood, which can further inform how researchers word response options and interpret participants’ answers.</p>
-<p>The effects of the predictors were also small. Participants with a degree rated “likely” about 1.5 percentage points lower than those without one. Although this difference was statistically significant, a shift of 1.5 points on a 0 to 100 scale is unlikely to result in meaningful interpretation in the real world. Finally, these results cannot establish causation. Order was randomly assigned, but background characteristics were not, so the findings show that only education was associated with ratings, not that education causes lower ratings.</p>
-<p>Several limitations should be considered. First, the data came from a voluntary online quiz, so participants were self-selected and may have been more interested in topics such as language, statistics, or probability, rather than reflecting the greater population. This is reflected in the sample’s high education level, with most participants holding a bachelor’s or postgraduate degree. Similarly, most participants spoke English as a first language, and fluent and non-fluent non-native speakers were combined because of the small non-fluent sample. As a result, this analysis could not examine how different levels of English proficiency relate to interpretation. Second, only one term was analyzed. Other terms, such as “unlikely’ or “probably”, may be more sensitive to order or background.</p>
-<p>Third, particpants tended to choose rounded variables, aprticualrly in multiples of 5 and 10, as shown in the spiked in Figure 1. The Gaussian model assumes that the responses follow a smooth continosu spread, so this rounding likely explains why the DHARMa uniformity and outliers tests were flagged. While the data did not exactly match what the model expected, the differences appeared modest on the DHARMa plot. This means that the interpretation of the p-value and confidence intervals may be slightly less accurate. Fourth 13.4% of participants were excluded for missing background information. While unknown, these participants could have had different results than those retained, meaning, the outcome may have not been an accurate representation of the original sample. Finally, age was available only in bands. Grouping age in this way assumes everyone within a band responds similarly, which may hide gradual changes in interpretation within each group (James et al., 2013, Chapter 7).</p>
-<p>Future research should extend these findings in several ways. First, examining the remaining 18 phrases, particularly those commonly used as labels on survey scales, would show whether the consistency observed for “Likely” holds across other commonly known terms. Second, a more diverse sample, including participants with less education and more non-native English speakers, would allow a stronger test of whether background shapes interpretation. Third, measuring age as a continuous variable rather than in bands would give a clearer picture of how interpretation changes with age, whereas education and English background can remain categorical. Finally, because participants tended to give rounded responses, future analysis could group ratings into order categories (e.g, 60-64, 65-69, 70-74) and fit it into an ordinal model. This would check whether the same conclusion can be made under a model that better reflects how people actually answer. Overall, this study suggests that “likely” carries a fairly shared meaning of roughly 70 to 75%, regardless of where it appears or who is interpreting it.</p>
+<p>This study examined whether the order in which participants encountered the term, along with their background (age, English background, and education), predicted the probability on a scale of 0 to 100 that they assigned to the term <em>likely</em> among 18 other terms. Overall, participants showed a shared understanding of the term, assigning it an average probability of 72.7%, with a standard deviation (SD) of 10 percentage points. However, neither order nor background meaningfully improved prediction. The position of the term in the quiz did not predict ratings, suggesting that where the term appeared did not affect how it was interpreted. Background characteristics also added little. Although participants with a bachelor’s or postgraduate degree rated <em>likely</em> about 1.5 points lower than those without a degree, adding background variable did not meaningfully improve the fit. Thus, the intercept-only model offered the best balance between fit and simplicity. However, it is important to note that the sample was fairly homogeneous, with most participants holding a university degree and speaking English as a first language, which may partially explain the consistency. Combining all of these components suggests that the interpretation of <em>likely</em> was fairly consistent regardless of where the term was, and who was answering it.</p>
+<p>These findings matter both for everyday communication and for research. In daily life, <em>likely</em> is used in casual settings, such as predictions, and in professional ones, such as weather forecasts. The present results suggest that listeners tend to picture a probability roughly between 70% and 75% when they hear the term. The findings are also relevant to psychological research, where many Likert-type rating scales use verbal labels such as <em>likely</em> and <em>unlikely</em>. Although this analysis examines only one term, it provides a baseline for how commonly used labels are understood, which can further inform how researchers word response options and interpret participants’ answers.</p>
+<p>The effects of the predictors were also small. Participants with a degree rated <em>likely</em> about 1.5 percentage points lower than those without one. Although this difference was statistically significant, a shift of 1.5 points on a 0 to 100 scale is unlikely to result in meaningful interpretation in the real world. Finally, these results cannot establish causation. Order was randomly assigned, but background characteristics were not, so the findings show only that education was associated with ratings, not that education causes lower ratings.</p>
+<p>Several limitations should be considered. First, the data came from a voluntary online quiz, so participants were self-selected and may have been more interested in topics such as language, statistics, or probability, rather than reflecting the greater population. This is reflected in the sample’s high education level, with most participants holding a bachelor’s or postgraduate degree. Similarly, most participants spoke English as a first language, and fluent and non-fluent non-native speakers were combined because of the small non-fluent sample. As a result, this analysis could not examine how different levels of English proficiency relate to interpretation. Second, only one term was analyzed. Other terms, such as <em>unlikely</em> or <em>probably</em>, may be more sensitive to order or background.</p>
+<p>Third, participants tended to choose rounded values, particularly in multiples of 5 and 10, as shown in the spikes in Figure 1. The Gaussian model assumes that the responses follow a smooth continuous spread, so this rounding likely explains why the DHARMa uniformity and outliers tests were flagged. While the data did not exactly match what the model expected, the differences appeared modest on the DHARMa plot. This means that the interpretation of the p-value and confidence intervals may be slightly less accurate. Fourth, 13.4% of participants were excluded for missing background information. While unknown, these participants could have had different results than those retained, so the results may not fully represent the original sample. Finally, age was available only in bands. Grouping age in this way assumes everyone within a band responds similarly, which may hide gradual changes in interpretation within each group (James et al., 2013, Chapter 7).</p>
+<p>Future research should extend these findings in several ways. First, examining the remaining 18 phrases, particularly those commonly used as labels on survey scales, would show whether the consistency observed for <em>likely</em> holds across other commonly known terms. Second, a more diverse sample, including participants with less education and more non-native English speakers, would allow a stronger test of whether background shapes interpretation. Third, measuring age as a continuous variable rather than in bands would give a clearer picture of how interpretation changes with age, whereas education and English background can remain categorical. Finally, because participants tended to give rounded responses, future analysis could group ratings into ordered categories (e.g., 60-64, 65-69, 70-74) and fit an ordinal model. This would check whether the same conclusion can be made under a model that better reflects how people actually answer. Overall, this study suggests that <em>likely</em> carries a fairly shared meaning of roughly 70 to 75%, regardless of where it appears or who is interpreting it.</p>
+<section id="references" class="level3">
+<h3 class="anchored" data-anchor-id="references">References</h3>
+<p>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2013). <em>An introduction to statistical learning: With applications in R</em>. Springer.</p>
+<p>Kucharski, A. (n.d). How likely is ‘likely’? [Online quiz]. Retrieved November 15, 2026, from https://probability.kucharski.io/</p>
+<p>R for Data Science Online Learning Community. (2026). <em>How likely is ‘likely’?</em> [Data set]. TidyTuesday. https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-03-10/readme.md</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
